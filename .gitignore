@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+runtime/
+models/
+results/
+docs/screenshots/browser-*/
+docs/upwork_media/raw_video/

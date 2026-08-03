@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Gauge local industrial visual-inspection station">
+    <title>Gauge · Inspection station</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="station-shell">
+      <header class="lintel">
+        <div class="wordmark" aria-label="Gauge visual inspection">
+          <span class="mark">G</span>
+          <span><strong>Gauge</strong><small>visual QA station</small></span>
+        </div>
+        <div class="station-code">
+          <span>Station</span>
+          <strong id="stationName">QA-04 / loading</strong>
+        </div>
+        <div class="system-state" id="systemState">
+          <i aria-hidden="true"></i><span>Local engine</span><strong>checking</strong>
+        </div>
+      </header>
+
+      <section class="infeed" aria-labelledby="infeedTitle">
+        <div class="section-tag">
+          <span>01</span>
+          <div><strong id="infeedTitle">Infeed rail</strong><small>public inspection fixtures</small></div>
+        </div>
+        <div class="fixture-rail" id="fixtureRail" role="list" aria-label="Inspection fixtures"></div>
+        <div class="rail-stop" aria-hidden="true"><span></span><span></span><span></span></div>
+      </section>
+
+      <main class="inspection-bay">
+        <aside class="calibration" aria-label="Calibration scale">
+          <span class="vertical-label">calibration / 224 px</span>
+          <div class="ruler" aria-hidden="true">
+            <b>100</b><i></i><i></i><i></i><i></i><b>050</b><i></i><i></i><i></i><i></i><b>000</b>
+          </div>
+          <dl>
+            <div><dt>Ref.</dt><dd id="referenceCount">—</dd></div>
+            <div><dt>Loc.</dt><dd id="localizationThreshold">—</dd></div>
+          </dl>
+        </aside>
+
+        <section class="optical-stage" aria-labelledby="stageTitle">
+          <div class="stage-heading">
+            <div>
+              <span>02 / optical stage</span>
+              <h1 id="stageTitle">Select a part for inspection</h1>
+            </div>
+            <div class="part-serial"><span>Part</span><strong id="partSerial">—</strong></div>
+          </div>
+
+          <div class="lens-housing" id="lensHousing">
+            <div class="lens-bezel">
+              <div class="lens">
+                <img id="inspectionImage" alt="Selected metal part inspection image">
+                <div class="reticle" aria-hidden="true">
+                  <span class="reticle-x"></span><span class="reticle-y"></span><span class="reticle-ring"></span>
+                </div>
+                <div class="scanline" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="bezel-readout top">CAM 01 · FIXED PUBLIC FIXTURE</div>
+            <div class="bezel-readout bottom" id="imageDigest">AWAITING INSPECTION</div>
+          </div>
+
+          <div class="optic-modes" role="group" aria-label="Inspection image mode">
+            <span>Optics</span>
+            <button type="button" data-mode="original" class="active">Original</button>
+            <button type="button" data-mode="overlay" disabled>Locate</button>
+            <button type="button" data-mode="heat" disabled>Heat</button>
+            <button type="button" data-mode="mask" disabled>Mask</button>
+          </div>
+        </section>
+
+        <aside class="signal-tower" aria-labelledby="signalTitle">
+          <div class="tower-head">
+            <span>03</span><strong id="signalTitle">Signal tower</strong>
+          </div>
+          <div class="signal-lamps" aria-label="Current machine decision">
+            <div class="lamp pass" data-lamp="PASS"><i></i><span>Pass</span></div>
+            <div class="lamp hold" data-lamp="HOLD"><i></i><span>Hold</span></div>
+            <div class="lamp reject" data-lamp="REJECT"><i></i><span>Reject</span></div>
+          </div>
+          <div class="probability-dial">
+            <span>Defect signal</span>
+            <strong id="probability">—</strong>
+            <div class="meter"><i id="probabilityBar"></i></div>
+            <small id="policyRange">training-derived bounds</small>
+          </div>
+          <dl class="readings">
+            <div><dt>Regions</dt><dd id="regionCount">—</dd></div>
+            <div><dt>Mode</dt><dd id="localizationMode">—</dd></div>
+            <div><dt>Review pocket</dt><dd id="reviewCount">0</dd></div>
+          </dl>
+        </aside>
+      </main>
+
+      <section class="control-console" aria-labelledby="consoleTitle">
+        <div class="console-label">
+          <span>04</span>
+          <div><strong id="consoleTitle">Disposition console</strong><small id="consoleHint">Run the local inspection before disposition</small></div>
+        </div>
+
+        <button class="paddle pass" id="passButton" type="button" disabled>
+          <span>Operator</span><strong>Pass</strong><kbd>P</kbd>
+        </button>
+
+        <div class="run-well">
+          <label class="fault-switch"><input id="faultToggle" type="checkbox"><span>inject model fault</span></label>
+          <button id="runButton" class="run-button" type="button"><span>Run</span><strong>Inspection</strong></button>
+          <button id="retryButton" class="retry-button" type="button" hidden>Clear fault & retry</button>
+        </div>
+
+        <button class="paddle hold" id="holdButton" type="button" disabled>
+          <span>Human</span><strong>Hold</strong><kbd>H</kbd>
+        </button>
+        <button class="paddle reject" id="rejectButton" type="button" disabled>
+          <span>Operator</span><strong>Reject</strong><kbd>R</kbd>
+        </button>
+      </section>
+
+      <footer class="evidence-strip">
+        <div><span>Held-out fixture split</span><strong id="evalSamples">—</strong></div>
+        <div><span>Auto-action coverage</span><strong id="evalCoverage">—</strong></div>
+        <div><span>Observed auto accuracy</span><strong id="evalAccuracy">—</strong></div>
+        <div><span>Human review rate</span><strong id="evalReview">—</strong></div>
+        <p id="boundaryText">Held-out station results with policy-driven PASS, HOLD and REJECT routing.</p>
+      </footer>
+    </div>
+
+    <div class="status-toast" id="statusToast" role="status" aria-live="polite" hidden></div>
+    <script src="./browser-data.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

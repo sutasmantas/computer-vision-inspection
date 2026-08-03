@@ -1,0 +1,484 @@
+{
+  "state": {
+    "product": "Gauge",
+    "station": "QA-04 / metal nut",
+    "engine": "local OpenCV + HOG/shape/color SVM",
+    "model_version": "gauge_svm_mre_v1",
+    "fixtures": [
+      {
+        "id": "good-013",
+        "truth": "good",
+        "defect_type": "good",
+        "image_url": "./fixtures/good-013-original.png"
+      },
+      {
+        "id": "defective-bent_018",
+        "truth": "defective",
+        "defect_type": "bent",
+        "image_url": "./fixtures/defective-bent_018-original.png"
+      },
+      {
+        "id": "defective-color_016",
+        "truth": "defective",
+        "defect_type": "color",
+        "image_url": "./fixtures/defective-color_016-original.png"
+      },
+      {
+        "id": "defective-scratch_018",
+        "truth": "defective",
+        "defect_type": "scratch",
+        "image_url": "./fixtures/defective-scratch_018-original.png"
+      }
+    ],
+    "policy": {
+      "pass_max": 0.04694322,
+      "reject_min": 0.85916816,
+      "source": "five-fold out-of-fold training probabilities",
+      "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+    },
+    "evaluation": {
+      "dataset": "bundled MVTec metal-nut-derived public fixture split",
+      "samples": 47,
+      "good": 22,
+      "defective": 25,
+      "policy": {
+        "pass_max": 0.04694322,
+        "reject_min": 0.85916816,
+        "source": "five-fold out-of-fold training probabilities",
+        "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+      },
+      "decision_counts": {
+        "PASS": 2,
+        "HOLD": 33,
+        "REJECT": 12
+      },
+      "decision_by_truth": {
+        "PASS": {
+          "good": 2,
+          "defective": 0
+        },
+        "HOLD": {
+          "good": 20,
+          "defective": 13
+        },
+        "REJECT": {
+          "good": 0,
+          "defective": 12
+        }
+      },
+      "auto_action_coverage": 0.297872,
+      "auto_action_accuracy": 1.0,
+      "auto_action_errors": 0,
+      "review_rate": 0.702128,
+      "boundary": "This held-out public-fixture result does not validate transfer to a client camera or line.",
+      "model_version": "gauge_svm_mre_v1",
+      "training_samples": 288,
+      "reference_count": 48,
+      "localization_threshold": 170.0
+    },
+    "pending_reviews": 0,
+    "review_items": [],
+    "boundaries": [
+      "Public MVTec-derived fixtures do not prove transfer to a client camera.",
+      "HOLD is required whenever the training-derived policy cannot safely auto-disposition."
+    ]
+  },
+  "runs": {
+    "good-013": {
+      "inspection_id": "e8ccfec3a35775e4",
+      "source_id": "good-013",
+      "model_version": "gauge_svm_mre_v1",
+      "decision": "PASS",
+      "defect_probability": 0.041644,
+      "policy": {
+        "pass_max": 0.04694322,
+        "reject_min": 0.85916816,
+        "source": "five-fold out-of-fold training probabilities",
+        "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+      },
+      "review_required": false,
+      "regions": [
+        {
+          "x": 127,
+          "y": 144,
+          "width": 13,
+          "height": 9,
+          "area_px": 56.0,
+          "local_score": 0.7647
+        },
+        {
+          "x": 30,
+          "y": 91,
+          "width": 6,
+          "height": 12,
+          "area_px": 35.5,
+          "local_score": 0.7451
+        },
+        {
+          "x": 23,
+          "y": 118,
+          "width": 9,
+          "height": 5,
+          "area_px": 29.5,
+          "local_score": 0.7451
+        },
+        {
+          "x": 54,
+          "y": 126,
+          "width": 6,
+          "height": 9,
+          "area_px": 28.5,
+          "local_score": 0.8196
+        },
+        {
+          "x": 60,
+          "y": 136,
+          "width": 5,
+          "height": 5,
+          "area_px": 16.0,
+          "local_score": 0.7569
+        },
+        {
+          "x": 69,
+          "y": 150,
+          "width": 4,
+          "height": 5,
+          "area_px": 11.0,
+          "local_score": 0.7569
+        },
+        {
+          "x": 63,
+          "y": 142,
+          "width": 5,
+          "height": 4,
+          "area_px": 11.0,
+          "local_score": 0.7451
+        }
+      ],
+      "region_count": 7,
+      "localization_threshold": 170.0,
+      "localization_mode": "normal-calibrated residual",
+      "source_sha256": "147b82eaa8ff6e5c6eb25fefa71152e11b93096cbf9786addb3c02cb249dbd1d",
+      "overlay_sha256": "bc99ae67f55bcd8f2a3ef6037d278d8efe595f46086b46f86edaa10e6ac65556",
+      "images": {
+        "original": "./fixtures/good-013-original.png",
+        "overlay": "./fixtures/good-013-overlay.png",
+        "heat": "./fixtures/good-013-heat.png",
+        "mask": "./fixtures/good-013-mask.png"
+      },
+      "stages": [
+        "Original",
+        "Object Focus",
+        "Grayscale",
+        "Contrast Normalize",
+        "Gaussian Blur",
+        "Sobel Edges",
+        "Adaptive Threshold",
+        "Morphological Clean"
+      ],
+      "fixture": {
+        "id": "good-013",
+        "truth": "good",
+        "defect_type": "good",
+        "image_url": "/fixtures/good-013/raw.png"
+      },
+      "review_item": null
+    },
+    "defective-bent_018": {
+      "inspection_id": "ece0deef6fca706d",
+      "source_id": "defective-bent_018",
+      "model_version": "gauge_svm_mre_v1",
+      "decision": "HOLD",
+      "defect_probability": 0.759975,
+      "policy": {
+        "pass_max": 0.04694322,
+        "reject_min": 0.85916816,
+        "source": "five-fold out-of-fold training probabilities",
+        "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+      },
+      "review_required": true,
+      "regions": [
+        {
+          "x": 161,
+          "y": 103,
+          "width": 10,
+          "height": 35,
+          "area_px": 106.5,
+          "local_score": 0.5647
+        },
+        {
+          "x": 132,
+          "y": 156,
+          "width": 16,
+          "height": 13,
+          "area_px": 79.0,
+          "local_score": 0.6863
+        },
+        {
+          "x": 109,
+          "y": 135,
+          "width": 8,
+          "height": 7,
+          "area_px": 37.0,
+          "local_score": 0.5176
+        },
+        {
+          "x": 71,
+          "y": 31,
+          "width": 7,
+          "height": 12,
+          "area_px": 32.0,
+          "local_score": 0.6745
+        },
+        {
+          "x": 69,
+          "y": 85,
+          "width": 7,
+          "height": 8,
+          "area_px": 29.5,
+          "local_score": 0.5608
+        },
+        {
+          "x": 64,
+          "y": 98,
+          "width": 7,
+          "height": 7,
+          "area_px": 23.0,
+          "local_score": 0.5333
+        },
+        {
+          "x": 65,
+          "y": 155,
+          "width": 6,
+          "height": 6,
+          "area_px": 22.0,
+          "local_score": 0.5804
+        },
+        {
+          "x": 155,
+          "y": 141,
+          "width": 5,
+          "height": 6,
+          "area_px": 17.5,
+          "local_score": 0.5804
+        }
+      ],
+      "region_count": 8,
+      "localization_threshold": 170.0,
+      "localization_mode": "relative-saliency fallback",
+      "source_sha256": "b97724964681b058406a75d5b0755fb0f4d9f6ce5d72c847142bfd8375e466ff",
+      "overlay_sha256": "ae3672d80ecb46564d6a2a1c76bf8e94c2c10c2852c67b7bed3a6cd99d96b217",
+      "images": {
+        "original": "./fixtures/defective-bent_018-original.png",
+        "overlay": "./fixtures/defective-bent_018-overlay.png",
+        "heat": "./fixtures/defective-bent_018-heat.png",
+        "mask": "./fixtures/defective-bent_018-mask.png"
+      },
+      "stages": [
+        "Original",
+        "Object Focus",
+        "Grayscale",
+        "Contrast Normalize",
+        "Gaussian Blur",
+        "Sobel Edges",
+        "Adaptive Threshold",
+        "Morphological Clean"
+      ],
+      "fixture": {
+        "id": "defective-bent_018",
+        "truth": "defective",
+        "defect_type": "bent",
+        "image_url": "/fixtures/defective-bent_018/raw.png"
+      },
+      "review_item": {
+        "inspection_id": "ece0deef6fca706d",
+        "source_id": "defective-bent_018",
+        "defect_probability": 0.759975,
+        "overlay_sha256": "ae3672d80ecb46564d6a2a1c76bf8e94c2c10c2852c67b7bed3a6cd99d96b217",
+        "status": "pending",
+        "created_at": "2026-08-03T18:43:34.961586+00:00",
+        "resolved_at": null,
+        "disposition": null,
+        "note": ""
+      }
+    },
+    "defective-color_016": {
+      "inspection_id": "b56afa1e250f2ced",
+      "source_id": "defective-color_016",
+      "model_version": "gauge_svm_mre_v1",
+      "decision": "REJECT",
+      "defect_probability": 0.944794,
+      "policy": {
+        "pass_max": 0.04694322,
+        "reject_min": 0.85916816,
+        "source": "five-fold out-of-fold training probabilities",
+        "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+      },
+      "review_required": false,
+      "regions": [
+        {
+          "x": 159,
+          "y": 67,
+          "width": 16,
+          "height": 9,
+          "area_px": 94.0,
+          "local_score": 0.9608
+        },
+        {
+          "x": 38,
+          "y": 73,
+          "width": 4,
+          "height": 4,
+          "area_px": 8.0,
+          "local_score": 0.7882
+        }
+      ],
+      "region_count": 2,
+      "localization_threshold": 170.0,
+      "localization_mode": "normal-calibrated residual",
+      "source_sha256": "766991acefa287384b5e6599001a4c02998b1ceeafe96da8ad05aa16b921c67c",
+      "overlay_sha256": "c9dca4febc3289c4322fcd3b8ffd0dd13bba61b3c6e9ea84f902b3622f74e578",
+      "images": {
+        "original": "./fixtures/defective-color_016-original.png",
+        "overlay": "./fixtures/defective-color_016-overlay.png",
+        "heat": "./fixtures/defective-color_016-heat.png",
+        "mask": "./fixtures/defective-color_016-mask.png"
+      },
+      "stages": [
+        "Original",
+        "Object Focus",
+        "Grayscale",
+        "Contrast Normalize",
+        "Gaussian Blur",
+        "Sobel Edges",
+        "Adaptive Threshold",
+        "Morphological Clean"
+      ],
+      "fixture": {
+        "id": "defective-color_016",
+        "truth": "defective",
+        "defect_type": "color",
+        "image_url": "/fixtures/defective-color_016/raw.png"
+      },
+      "review_item": null
+    },
+    "defective-scratch_018": {
+      "inspection_id": "ffe3295b1fe9b4c9",
+      "source_id": "defective-scratch_018",
+      "model_version": "gauge_svm_mre_v1",
+      "decision": "HOLD",
+      "defect_probability": 0.804275,
+      "policy": {
+        "pass_max": 0.04694322,
+        "reject_min": 0.85916816,
+        "source": "five-fold out-of-fold training probabilities",
+        "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+      },
+      "review_required": true,
+      "regions": [
+        {
+          "x": 121,
+          "y": 110,
+          "width": 12,
+          "height": 16,
+          "area_px": 95.5,
+          "local_score": 0.5098
+        },
+        {
+          "x": 127,
+          "y": 41,
+          "width": 10,
+          "height": 11,
+          "area_px": 59.0,
+          "local_score": 0.5608
+        },
+        {
+          "x": 110,
+          "y": 139,
+          "width": 16,
+          "height": 6,
+          "area_px": 45.5,
+          "local_score": 0.5451
+        },
+        {
+          "x": 166,
+          "y": 178,
+          "width": 10,
+          "height": 6,
+          "area_px": 33.5,
+          "local_score": 0.5569
+        },
+        {
+          "x": 173,
+          "y": 157,
+          "width": 9,
+          "height": 9,
+          "area_px": 28.0,
+          "local_score": 0.5882
+        },
+        {
+          "x": 189,
+          "y": 143,
+          "width": 7,
+          "height": 4,
+          "area_px": 17.5,
+          "local_score": 0.4902
+        },
+        {
+          "x": 82,
+          "y": 184,
+          "width": 8,
+          "height": 3,
+          "area_px": 14.0,
+          "local_score": 0.5176
+        },
+        {
+          "x": 124,
+          "y": 167,
+          "width": 6,
+          "height": 4,
+          "area_px": 13.0,
+          "local_score": 0.502
+        }
+      ],
+      "region_count": 8,
+      "localization_threshold": 170.0,
+      "localization_mode": "relative-saliency fallback",
+      "source_sha256": "bf0ef9b430063da70b4c8ae7eeceebd6094120af9e26f2624406e9ca986d2623",
+      "overlay_sha256": "b08827212becce50dacba43b8706d3effbe9e477be2abd44de3eeaf8b1b7f5f4",
+      "images": {
+        "original": "./fixtures/defective-scratch_018-original.png",
+        "overlay": "./fixtures/defective-scratch_018-overlay.png",
+        "heat": "./fixtures/defective-scratch_018-heat.png",
+        "mask": "./fixtures/defective-scratch_018-mask.png"
+      },
+      "stages": [
+        "Original",
+        "Object Focus",
+        "Grayscale",
+        "Contrast Normalize",
+        "Gaussian Blur",
+        "Sobel Edges",
+        "Adaptive Threshold",
+        "Morphological Clean"
+      ],
+      "fixture": {
+        "id": "defective-scratch_018",
+        "truth": "defective",
+        "defect_type": "scratch",
+        "image_url": "/fixtures/defective-scratch_018/raw.png"
+      },
+      "review_item": {
+        "inspection_id": "ffe3295b1fe9b4c9",
+        "source_id": "defective-scratch_018",
+        "defect_probability": 0.804275,
+        "overlay_sha256": "b08827212becce50dacba43b8706d3effbe9e477be2abd44de3eeaf8b1b7f5f4",
+        "status": "pending",
+        "created_at": "2026-08-03T18:43:35.062152+00:00",
+        "resolved_at": null,
+        "disposition": null,
+        "note": ""
+      }
+    }
+  }
+}

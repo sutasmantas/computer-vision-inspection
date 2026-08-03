@@ -1,0 +1,342 @@
+{
+  "summary": {
+    "auto_action_errors": 0,
+    "held_for_review": 33
+  },
+  "cases": [
+    {
+      "fixture": "000.png",
+      "truth": "good",
+      "defect_probability": 0.578085,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "001.png",
+      "truth": "good",
+      "defect_probability": 0.580195,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "002.png",
+      "truth": "good",
+      "defect_probability": 0.278763,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "003.png",
+      "truth": "good",
+      "defect_probability": 0.5,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "004.png",
+      "truth": "good",
+      "defect_probability": 0.232372,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "005.png",
+      "truth": "good",
+      "defect_probability": 0.555557,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "006.png",
+      "truth": "good",
+      "defect_probability": 0.201426,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "007.png",
+      "truth": "good",
+      "defect_probability": 0.213887,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "008.png",
+      "truth": "good",
+      "defect_probability": 0.136458,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "009.png",
+      "truth": "good",
+      "defect_probability": 0.14296,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "010.png",
+      "truth": "good",
+      "defect_probability": 0.157929,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "011.png",
+      "truth": "good",
+      "defect_probability": 0.29989,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "012.png",
+      "truth": "good",
+      "defect_probability": 0.098328,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "013.png",
+      "truth": "good",
+      "defect_probability": 0.041644,
+      "decision": "PASS",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "014.png",
+      "truth": "good",
+      "defect_probability": 0.219909,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "015.png",
+      "truth": "good",
+      "defect_probability": 0.130377,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "016.png",
+      "truth": "good",
+      "defect_probability": 0.714707,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "017.png",
+      "truth": "good",
+      "defect_probability": 0.211588,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "018.png",
+      "truth": "good",
+      "defect_probability": 0.533114,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "019.png",
+      "truth": "good",
+      "defect_probability": 0.411802,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "020.png",
+      "truth": "good",
+      "defect_probability": 0.043107,
+      "decision": "PASS",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "021.png",
+      "truth": "good",
+      "defect_probability": 0.260309,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "bent_018.png",
+      "truth": "defective",
+      "defect_probability": 0.759975,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "bent_019.png",
+      "truth": "defective",
+      "defect_probability": 0.722892,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "bent_020.png",
+      "truth": "defective",
+      "defect_probability": 0.878507,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "bent_021.png",
+      "truth": "defective",
+      "defect_probability": 0.975611,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "bent_022.png",
+      "truth": "defective",
+      "defect_probability": 0.957081,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "bent_023.png",
+      "truth": "defective",
+      "defect_probability": 0.415081,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "bent_024.png",
+      "truth": "defective",
+      "defect_probability": 0.981773,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "color_016.png",
+      "truth": "defective",
+      "defect_probability": 0.944794,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "color_017.png",
+      "truth": "defective",
+      "defect_probability": 0.83884,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "color_018.png",
+      "truth": "defective",
+      "defect_probability": 0.30828,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "color_019.png",
+      "truth": "defective",
+      "defect_probability": 0.686637,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "color_020.png",
+      "truth": "defective",
+      "defect_probability": 0.533251,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "color_021.png",
+      "truth": "defective",
+      "defect_probability": 0.946426,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "flip_017.png",
+      "truth": "defective",
+      "defect_probability": 0.988581,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "flip_018.png",
+      "truth": "defective",
+      "defect_probability": 0.989008,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "flip_019.png",
+      "truth": "defective",
+      "defect_probability": 0.985621,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "flip_020.png",
+      "truth": "defective",
+      "defect_probability": 0.985249,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "flip_021.png",
+      "truth": "defective",
+      "defect_probability": 0.985976,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "flip_022.png",
+      "truth": "defective",
+      "defect_probability": 0.983408,
+      "decision": "REJECT",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "scratch_017.png",
+      "truth": "defective",
+      "defect_probability": 0.459336,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "scratch_018.png",
+      "truth": "defective",
+      "defect_probability": 0.804275,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "scratch_019.png",
+      "truth": "defective",
+      "defect_probability": 0.127116,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "scratch_020.png",
+      "truth": "defective",
+      "defect_probability": 0.266675,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "scratch_021.png",
+      "truth": "defective",
+      "defect_probability": 0.622293,
+      "decision": "HOLD",
+      "auto_action_error": false
+    },
+    {
+      "fixture": "scratch_022.png",
+      "truth": "defective",
+      "defect_probability": 0.284356,
+      "decision": "HOLD",
+      "auto_action_error": false
+    }
+  ],
+  "interpretation": [
+    "HOLD is an intentional output, not a hidden model failure.",
+    "False PASS is costlier than HOLD for this demonstration policy.",
+    "Thresholds were selected from out-of-fold training predictions, not the held-out split."
+  ]
+}

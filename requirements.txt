@@ -1,0 +1,6 @@
+opencv-python-headless==4.13.0.92
+numpy==2.2.4
+scikit-learn==1.8.0
+Pillow==12.1.0
+joblib==1.5.3
+ruff==0.16.1

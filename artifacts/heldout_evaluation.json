@@ -1,0 +1,40 @@
+{
+  "dataset": "bundled MVTec metal-nut-derived public fixture split",
+  "samples": 47,
+  "good": 22,
+  "defective": 25,
+  "policy": {
+    "pass_max": 0.04694322,
+    "reject_min": 0.85916816,
+    "source": "five-fold out-of-fold training probabilities",
+    "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+  },
+  "decision_counts": {
+    "PASS": 2,
+    "HOLD": 33,
+    "REJECT": 12
+  },
+  "decision_by_truth": {
+    "PASS": {
+      "good": 2,
+      "defective": 0
+    },
+    "HOLD": {
+      "good": 20,
+      "defective": 13
+    },
+    "REJECT": {
+      "good": 0,
+      "defective": 12
+    }
+  },
+  "auto_action_coverage": 0.297872,
+  "auto_action_accuracy": 1.0,
+  "auto_action_errors": 0,
+  "review_rate": 0.702128,
+  "boundary": "This held-out public-fixture result does not validate transfer to a client camera or line.",
+  "model_version": "gauge_svm_mre_v1",
+  "training_samples": 288,
+  "reference_count": 48,
+  "localization_threshold": 170.0
+}
