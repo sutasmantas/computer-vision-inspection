@@ -1,0 +1,377 @@
+{
+  "experiment_id": "phase7-gauge-anomalib-001",
+  "contract_sha256": "a8c548893c5b2a9630006cd3036ae25323307e3d5b45a55bf2195a5e502acd27",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "environment_disk_mb": 1293.6
+  },
+  "splits": {
+    "train": 288,
+    "heldout": 47
+  },
+  "baseline": {
+    "name": "baseline_svm",
+    "seed": 0,
+    "auto_action_coverage": 0.297872,
+    "auto_action_accuracy": 1.0,
+    "auto_action_errors": 0,
+    "false_pass_count": 0,
+    "false_reject_count": 0,
+    "scale_check": {},
+    "review_rate": 0.702128,
+    "decision_counts": {
+      "PASS": 2,
+      "HOLD": 33,
+      "REJECT": 12
+    },
+    "decision_by_truth": {
+      "PASS": {
+        "good": 2,
+        "defective": 0
+      },
+      "HOLD": {
+        "good": 20,
+        "defective": 13
+      },
+      "REJECT": {
+        "good": 0,
+        "defective": 12
+      }
+    },
+    "image_level_auroc": 0.889091,
+    "policy": {
+      "pass_max": 0.04694322,
+      "reject_min": 0.85916816,
+      "source": "five-fold out-of-fold training probabilities",
+      "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+    },
+    "latency_p50_seconds": 0.0534,
+    "latency_p95_seconds": 0.0594,
+    "fit_seconds": 16.04,
+    "per_defect_type": {
+      "bent": {
+        "n": 7,
+        "REJECT": 4,
+        "HOLD": 3,
+        "PASS": 0,
+        "auto_reject_rate": 0.5714
+      },
+      "color": {
+        "n": 6,
+        "REJECT": 2,
+        "HOLD": 4,
+        "PASS": 0,
+        "auto_reject_rate": 0.3333
+      },
+      "flip": {
+        "n": 6,
+        "REJECT": 6,
+        "HOLD": 0,
+        "PASS": 0,
+        "auto_reject_rate": 1.0
+      },
+      "scratch": {
+        "n": 6,
+        "REJECT": 0,
+        "HOLD": 6,
+        "PASS": 0,
+        "auto_reject_rate": 0.0
+      }
+    }
+  },
+  "baseline_reproduced_published_result": true,
+  "mutations": {
+    "constant_scorer": {
+      "auto_action_coverage": 1.0,
+      "auto_action_errors": 25,
+      "passes_promotion_gate": false
+    },
+    "label_permutation": {
+      "auto_action_coverage": 0.297872,
+      "auto_action_accuracy": 0.571429,
+      "auto_action_errors": 6,
+      "collapsed": true
+    }
+  },
+  "candidates": {
+    "padim_resnet18": [
+      {
+        "name": "padim_resnet18",
+        "seed": 0,
+        "auto_action_coverage": 0.531915,
+        "auto_action_accuracy": 0.92,
+        "auto_action_errors": 2,
+        "false_pass_count": 2,
+        "false_reject_count": 0,
+        "scale_check": {
+          "oof_good_raw_median": 23.082,
+          "oof_good_raw_mad": 2.6397,
+          "fold_good_median_min": 22.0619,
+          "fold_good_median_max": 24.6201,
+          "heldout_good_raw_median": 25.1211,
+          "heldout_over_oof_median_ratio": 1.0883
+        },
+        "review_rate": 0.468085,
+        "decision_counts": {
+          "PASS": 13,
+          "HOLD": 22,
+          "REJECT": 12
+        },
+        "decision_by_truth": {
+          "PASS": {
+            "good": 11,
+            "defective": 2
+          },
+          "HOLD": {
+            "good": 11,
+            "defective": 11
+          },
+          "REJECT": {
+            "good": 0,
+            "defective": 12
+          }
+        },
+        "image_level_auroc": 0.943636,
+        "policy": {
+          "pass_max": 0.51734744,
+          "reject_min": 0.73902515,
+          "source": "five-fold out-of-fold training probabilities",
+          "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+        },
+        "latency_p50_seconds": 0.1322,
+        "latency_p95_seconds": 0.1803,
+        "fit_seconds": 134.32,
+        "per_defect_type": {
+          "bent": {
+            "n": 7,
+            "REJECT": 4,
+            "HOLD": 3,
+            "PASS": 0,
+            "auto_reject_rate": 0.5714
+          },
+          "color": {
+            "n": 6,
+            "REJECT": 2,
+            "HOLD": 3,
+            "PASS": 1,
+            "auto_reject_rate": 0.3333
+          },
+          "flip": {
+            "n": 6,
+            "REJECT": 5,
+            "HOLD": 1,
+            "PASS": 0,
+            "auto_reject_rate": 0.8333
+          },
+          "scratch": {
+            "n": 6,
+            "REJECT": 1,
+            "HOLD": 4,
+            "PASS": 1,
+            "auto_reject_rate": 0.1667
+          }
+        }
+      },
+      {
+        "name": "padim_resnet18",
+        "seed": 1,
+        "auto_action_coverage": 0.531915,
+        "auto_action_accuracy": 1.0,
+        "auto_action_errors": 0,
+        "false_pass_count": 0,
+        "false_reject_count": 0,
+        "scale_check": {
+          "oof_good_raw_median": 22.5473,
+          "oof_good_raw_mad": 2.4967,
+          "fold_good_median_min": 22.228,
+          "fold_good_median_max": 23.7981,
+          "heldout_good_raw_median": 23.2207,
+          "heldout_over_oof_median_ratio": 1.0299
+        },
+        "review_rate": 0.468085,
+        "decision_counts": {
+          "PASS": 15,
+          "HOLD": 22,
+          "REJECT": 10
+        },
+        "decision_by_truth": {
+          "PASS": {
+            "good": 15,
+            "defective": 0
+          },
+          "HOLD": {
+            "good": 7,
+            "defective": 15
+          },
+          "REJECT": {
+            "good": 0,
+            "defective": 10
+          }
+        },
+        "image_level_auroc": 0.941818,
+        "policy": {
+          "pass_max": 0.52487873,
+          "reject_min": 0.7349877,
+          "source": "five-fold out-of-fold training probabilities",
+          "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+        },
+        "latency_p50_seconds": 0.1128,
+        "latency_p95_seconds": 0.1613,
+        "fit_seconds": 123.86,
+        "per_defect_type": {
+          "bent": {
+            "n": 7,
+            "REJECT": 3,
+            "HOLD": 4,
+            "PASS": 0,
+            "auto_reject_rate": 0.4286
+          },
+          "color": {
+            "n": 6,
+            "REJECT": 1,
+            "HOLD": 5,
+            "PASS": 0,
+            "auto_reject_rate": 0.1667
+          },
+          "flip": {
+            "n": 6,
+            "REJECT": 5,
+            "HOLD": 1,
+            "PASS": 0,
+            "auto_reject_rate": 0.8333
+          },
+          "scratch": {
+            "n": 6,
+            "REJECT": 1,
+            "HOLD": 5,
+            "PASS": 0,
+            "auto_reject_rate": 0.1667
+          }
+        }
+      },
+      {
+        "name": "padim_resnet18",
+        "seed": 2,
+        "auto_action_coverage": 0.659574,
+        "auto_action_accuracy": 1.0,
+        "auto_action_errors": 0,
+        "false_pass_count": 0,
+        "false_reject_count": 0,
+        "scale_check": {
+          "oof_good_raw_median": 22.3875,
+          "oof_good_raw_mad": 2.6019,
+          "fold_good_median_min": 21.6339,
+          "fold_good_median_max": 23.5211,
+          "heldout_good_raw_median": 22.9949,
+          "heldout_over_oof_median_ratio": 1.0271
+        },
+        "review_rate": 0.340426,
+        "decision_counts": {
+          "PASS": 17,
+          "HOLD": 16,
+          "REJECT": 14
+        },
+        "decision_by_truth": {
+          "PASS": {
+            "good": 17,
+            "defective": 0
+          },
+          "HOLD": {
+            "good": 5,
+            "defective": 11
+          },
+          "REJECT": {
+            "good": 0,
+            "defective": 14
+          }
+        },
+        "image_level_auroc": 0.998182,
+        "policy": {
+          "pass_max": 0.53632407,
+          "reject_min": 0.70905348,
+          "source": "five-fold out-of-fold training probabilities",
+          "rule": "PASS below first known defect; REJECT above last known good; HOLD otherwise"
+        },
+        "latency_p50_seconds": 0.1356,
+        "latency_p95_seconds": 0.1733,
+        "fit_seconds": 114.15,
+        "per_defect_type": {
+          "bent": {
+            "n": 7,
+            "REJECT": 3,
+            "HOLD": 4,
+            "PASS": 0,
+            "auto_reject_rate": 0.4286
+          },
+          "color": {
+            "n": 6,
+            "REJECT": 2,
+            "HOLD": 4,
+            "PASS": 0,
+            "auto_reject_rate": 0.3333
+          },
+          "flip": {
+            "n": 6,
+            "REJECT": 6,
+            "HOLD": 0,
+            "PASS": 0,
+            "auto_reject_rate": 1.0
+          },
+          "scratch": {
+            "n": 6,
+            "REJECT": 3,
+            "HOLD": 3,
+            "PASS": 0,
+            "auto_reject_rate": 0.5
+          }
+        }
+      }
+    ]
+  },
+  "decisions": {
+    "padim_resnet18": {
+      "median_seed": 1,
+      "bootstrap": {
+        "observed": 0.23404255319148937,
+        "ci_low": 0.0425531914893617,
+        "ci_high": 0.425531914893617,
+        "excludes_zero": true,
+        "resamples": 10000,
+        "seed": 20260807
+      },
+      "seed_coverages": [
+        0.531915,
+        0.531915,
+        0.659574
+      ],
+      "seed_errors": [
+        2,
+        0,
+        0
+      ],
+      "direction_consistent": true,
+      "outcome": "reject",
+      "reasons": [
+        "a defective part was auto-PASSed, which the contract makes disqualifying regardless of aggregate scores (seed 0: 2)"
+      ],
+      "seed_false_pass": [
+        2,
+        0,
+        0
+      ],
+      "seed_false_reject": [
+        0,
+        0,
+        0
+      ],
+      "rule_version": "contract-faithful: false PASS checked on every seed"
+    }
+  },
+  "candidates_not_run": [
+    "patchcore_resnet18"
+  ],
+  "wall_time_seconds": 534.3,
+  "claim_boundary": "Any result is a bounded claim about one public metal-nut fixture split under one conservative policy on one CPU machine. It does not demonstrate transfer to a client camera, line, lighting, or part, and it must never be reported as an MVTec benchmark result.",
+  "decision_rule_note": "Decisions were re-derived from the recorded measurements after the rule implementation was corrected to match the frozen contract clause 'a false PASS on a defective part is disqualifying regardless of aggregate scores', which is not scoped to the median seed. No measurement changed."
+}

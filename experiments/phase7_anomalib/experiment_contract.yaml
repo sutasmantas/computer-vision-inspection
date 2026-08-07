@@ -1,0 +1,227 @@
+experiment_id: phase7-gauge-anomalib-001
+decision: >-
+  Should Gauge replace or route around its supervised OpenCV+RBF-SVM defect
+  scorer with an Anomalib embedding-based anomaly detector, for the conservative
+  three-outcome PASS/HOLD/REJECT policy it actually ships?
+claim_class: comparative
+
+hypothesis: >-
+  An Anomalib detector trained only on normal images raises Gauge's
+  auto-disposition coverage above the 0.297872 baseline while still producing
+  zero auto-action errors on the locked held-out split. Stated null-friendly:
+  the coverage difference may be zero or negative, and a difference whose
+  bootstrap interval spans zero is inconclusive, not a win.
+
+baseline:
+  source: gauge in-repo supervised scorer (gauge/training.py build_artifacts)
+  pin: vision_inspection@1578581d7c3dcd7ad043ea5f60f27ce6920c065e
+  model_version: gauge_svm_mre_v1
+  recorded_result:
+    auto_action_coverage: 0.297872
+    auto_action_accuracy: 1.0
+    auto_action_errors: 0
+    review_rate: 0.702128
+    decision_counts: {PASS: 2, HOLD: 33, REJECT: 12}
+  note: >-
+    The baseline is re-run from source inside the same harness rather than read
+    from the committed artifact, so both arms are measured by the same code on
+    the same machine.
+
+candidates:
+  - source: anomalib PaDiM
+    pin: anomalib==2.6.0
+    backbone: resnet18
+    image_size: 256
+    trains_on: normal images only
+  - source: anomalib PatchCore
+    pin: anomalib==2.6.0
+    backbone: resnet18
+    image_size: 256
+    trains_on: normal images only
+
+data:
+  sources:
+    - vision_inspection/data (bundled MVTec metal-nut-derived public fixture split)
+  content_hashes:
+    train/good: "432686c9ff9d58dd18ae565b2b5dee1a5e248412fb3b9aa690034e1dc3b482ec"
+    train/defective: "e11b050fa2191664ec845e01c10cb7ae2d43ba0599534a9b7095a5a323db5cb2"
+    test/good: "ac141b0878a7c59b694efb2344dc434a4b99f4a64d98417d97cff22980f5ad0c"
+    test/defective: "9cf0f8dc2794c531ea587a92232544c1dee2d97ba60e66d981db14f328e590f8"
+    combined: "76cc164a1451fc45c4ff45172c7ffd719641422cf5919a90e6fa63d7c55ffbc7"
+  inclusion_exclusion: >-
+    Every bundled PNG is used. Nothing is added, removed, resized, or relabelled.
+    Both arms consume the identical file lists in identical sorted order.
+  construction_split: >-
+    data/train — 288 images (220 good, 68 defective). Fully accessible during
+    construction. The supervised baseline uses both classes; the unsupervised
+    candidates may use only the 220 good images to fit, which is a deliberate
+    information asymmetry recorded as a finding rather than corrected.
+  tuning_split: >-
+    Out-of-fold predictions over data/train only, using the baseline's existing
+    StratifiedKFold(n_splits=5, shuffle=True, random_state=42) folds. Both arms
+    get byte-identical fold assignments. Threshold selection sees nothing else.
+  heldout_split: >-
+    data/test — 47 images (22 good, 25 defective). Locked. Touched exactly once
+    per arm, after thresholds are fixed. No score from it may inform any
+    threshold, backbone, seed, or model choice.
+
+oracles:
+  allowed: [public_gold]
+  mapping: >-
+    Directory membership is the label: data/**/good is normal, data/**/defective
+    is anomalous. These are the published MVTec metal_nut categories, not a
+    judgement produced by this project or by any model. No model output is used
+    as truth anywhere in the evaluation.
+  subgroup_truth: >-
+    Held-out defect type is taken from the filename prefix: bent 7, color 6,
+    flip 6, scratch 6.
+
+metrics:
+  primary:
+    - auto_action_coverage at auto_action_errors == 0
+  secondary:
+    - image_level_auroc
+    - decision_counts
+    - review_rate
+    - per_defect_type_recall
+  failure:
+    - auto_action_errors
+    - false_pass_count
+    - false_reject_count
+  resource:
+    - latency_per_image_p50_seconds
+    - latency_per_image_p95_seconds
+    - peak_memory_mb
+    - artifact_disk_mb
+    - environment_disk_mb
+    - network: one pip resolution plus one pretrained backbone download, hash recorded
+    - monetary_cost: 0
+
+score_normalisation:
+  method: >-
+    Empirical p-value against a reference distribution of normal-image scores:
+    normalised(s) = fraction of reference normal scores strictly below s. This
+    maps any monotone anomaly score into [0, 1] and makes folds comparable
+    without assuming calibration.
+  reference_for_folds: the fold's own training-good scores
+  reference_for_final_model: >-
+    The out-of-fold training-good scores, NOT in-sample scores. An embedding
+    detector scores its own memory-bank images as unusually normal, so an
+    in-sample reference would shift every held-out score upward and manufacture
+    REJECT coverage. This is the single largest methodological hazard in the
+    design and is fixed before the run, not after seeing results.
+
+analysis:
+  aggregation: >-
+    The baseline's own _select_policy and _evaluate functions are reused
+    unchanged for both arms, so the policy rule, decision boundaries, and metric
+    definitions cannot drift between arms.
+  uncertainty: >-
+    Paired bootstrap over the 47 held-out images, 10000 resamples, seed 20260807,
+    reporting the 95 percent interval of the candidate-minus-baseline coverage
+    difference. With n=47 the interval is expected to be wide; that is a fact
+    about the fixture, not a reason to narrow the reporting.
+  subgroup_plan:
+    - defect type: bent, color, flip, scratch
+    - truth class: good vs defective
+  missing_error_policy: >-
+    Any image that fails to load or score in either arm aborts the run. There is
+    no imputation and no partial-coverage reporting.
+
+repetitions:
+  seeds_or_trials: >-
+    3 seeds (0, 1, 2) per candidate. PatchCore coreset sampling and PaDiM
+    dimension selection are stochastic, so a single run cannot distinguish a
+    method effect from a sampling draw. Median reported, full range recorded.
+
+budget:
+  wall_time: 90 minutes total; 30 for environment build, 45 for runs, 15 reserve
+  compute: CPU only, no GPU, no hosted runner
+  disk: 6 GB for the candidate environment
+  external_cost: 0
+  on_exhaustion: >-
+    Stop and record the run as budget-exhausted. Do not shrink the held-out
+    split, drop seeds, or relax the zero-error requirement to fit the budget.
+
+decision_rule:
+  promote: >-
+    A candidate is adopted only if, at the median seed, it produces
+    auto_action_errors == 0 AND its coverage exceeds 0.297872 AND the 95 percent
+    bootstrap interval of the coverage difference excludes 0 AND
+    latency_per_image_p95 <= 2.0 s on CPU AND environment_disk_mb <= 6144.
+  route: >-
+    If auto_action_errors == 0 and the coverage gain holds only within a named
+    subgroup or operating condition, record a routing profile for that region
+    instead of replacing the scorer.
+  reject: >-
+    Any auto_action_error at the median seed, or coverage strictly below
+    baseline, or a resource ceiling breach. A false PASS on a defective part is
+    disqualifying regardless of aggregate scores.
+  inconclusive: >-
+    auto_action_errors == 0 but the coverage-difference interval includes 0, or
+    seeds disagree on the direction of the difference. An inconclusive result is
+    published as inconclusive and adds no capability profile.
+
+mutations:
+  evaluator:
+    - id: label_permutation
+      action: permute held-out labels under a fixed seed and re-score
+      must_show: >-
+        coverage-at-zero-error collapses. If a permuted-label run still reports
+        zero auto-action errors at meaningful coverage, the metric is trivially
+        satisfiable and the whole comparison is void.
+    - id: constant_scorer
+      action: score every held-out image with a single constant
+      must_show: >-
+        coverage is 0 or accuracy drops; a degenerate scorer must not be able to
+        pass the promotion gate.
+  contract:
+    - id: heldout_leak
+      action: select thresholds from held-out scores
+      must_show: the contract validator rejects the run before it starts
+    - id: missing_oracle
+      action: remove the oracle mapping
+      must_show: the contract validator rejects the run
+    - id: divergent_policy
+      action: give the candidate a different policy rule than the baseline
+      must_show: the contract validator rejects the run
+
+reproduction:
+  environment: >-
+    Dedicated CPU-only virtual environment, anomalib==2.6.0 with the cpu extra,
+    pinned via a generated requirements lock recorded alongside the receipt.
+  command: python -m toolbox_phase7.run_experiment --contract experiment_contract.yaml
+
+evidence_ladder:
+  level_selected: 4
+  level_name: controlled portfolio comparison
+  why_lower_levels_are_insufficient: >-
+    Published MVTec results for modern embedding-based detectors are widely
+    reported and generally strong on this object category, so an external answer
+    exists for the question "does this family of methods work on MVTec metal_nut
+    at the image level". That is not the question here, and no specific published
+    number is treated as evidence in this contract. Four things differ
+    materially: (1) the split is not the standard MVTec split — 68 defective
+    images were moved into training and the evaluation set is 47 images, so
+    published figures do not describe this fixture; (2) the decision metric is
+    coverage at exactly zero auto-action errors under a two-threshold
+    conservative policy, which benchmark papers do not report; (3) the
+    information regimes differ — the baseline is supervised on 68 labelled
+    defects while the candidates are unsupervised on normals only, so this is not
+    a like-for-like published comparison; (4) the deployment constraint is
+    CPU-only station latency, which benchmark rankings ignore.
+  contrary_evidence_recorded: >-
+    External evidence points toward the candidate winning on ranking quality.
+    The honest risk of this experiment is therefore confirmation, not surprise.
+    That is precisely why the zero-error requirement, the resource ceilings, the
+    seed repetitions, and the evaluator mutations are predeclared: the run must
+    be able to return reject or inconclusive on its own terms.
+  not_a_benchmark_rerun: >-
+    No published leaderboard number is reproduced or claimed. The output is a
+    bounded statement about Gauge's own policy on Gauge's own fixture.
+
+claim_boundary: >-
+  Any result is a bounded claim about one public metal-nut fixture split under
+  one conservative policy on one CPU machine. It does not demonstrate transfer to
+  a client camera, line, lighting, or part, and it must never be reported as an
+  MVTec benchmark result.

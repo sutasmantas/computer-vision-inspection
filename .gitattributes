@@ -1,0 +1,7 @@
+# Evidence files are hash-recorded in toolbox_execution/phase7. End-of-line
+# normalisation would change those hashes on checkout and make the frozen
+# record unverifiable from a fresh clone, so pin them to LF everywhere.
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.sha256 text eol=lf
