@@ -6,8 +6,7 @@ Date: 2026-08-05
 
 Repository reuse was checked before designing any substantial custom logic.
 The audit compares component contracts, runnable seams, maintenance, compute,
-and known integration hazards. It deliberately does not research or use
-license as a filter. No repository was cloned into Gauge, no package or weight
+and known integration hazards. No repository was cloned into Gauge, no package or weight
 was installed, and no model was run during this dossier.
 
 Gauge's current upstream foundation remains
