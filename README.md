@@ -1,5 +1,7 @@
 # Gauge
 
+**Verification:** [claim-to-artifact map and rerun commands](https://sutasmantas.github.io/evidence/#gauge) · [machine-readable receipt](https://sutasmantas.github.io/evidence/receipt.json)
+
 Gauge is a local industrial visual-inspection station. It takes a public
 metal-part image through an adopted OpenCV preprocessing and feature pipeline,
 scores it with a pinned CPU SVM, localizes candidate defect regions, and returns

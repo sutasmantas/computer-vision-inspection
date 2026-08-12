@@ -1,5 +1,7 @@
 # Gauge expertise notes
 
+**Verification:** [claim-to-artifact map and rerun commands](https://sutasmantas.github.io/evidence/#gauge) · [machine-readable receipt](https://sutasmantas.github.io/evidence/receipt.json)
+
 Date: 2026-08-05
 
 These notes separate externally established evidence, engineering judgment, and
